@@ -1,0 +1,106 @@
+@startuml
+
+class establecimientoEducativo {
+    +String nombre = "MANUEL GALICH"
+    +String ubicacion = "Boca del Monte"
+    #String propietario()
+
+}
+class direccionAdministrativo{
+    +String director
+    #String registrosAlumnos
+    #String registrosDocentes
+    #String registrosEmpleados
+    #String contabilidad
+    +String secretaria
+    +String seccionQuejas
+    #String info_PadresyMadres
+
+}
+class docentes {
+    #String notas
+    +String cursos
+    #String asistencias
+    +String actividades
+    #horarios()
+}
+class empleados{
+    +String personalAdministrativo
+    +String conserjes
+    +String obreros
+    #controlEmpleados()
+}
+class alumnos {
+    +String tiposCursos
+    #String notas
+    #String evaluaciones
+    #controlAlumnos
+}
+class seccion{
+    +char 'A'
+    +char 'B'
+    +char 'C'
+    #mantenerOrden
+}
+class registrosAlumnos{
+    #String CUIAlumno
+    #String direccionResidencia
+    #String nombresApellidos
+    #int edad
+    #String asignacionCursos
+    #String asignacionCarreras
+    #String asignacionSeccion
+
+    #controlAlumno()
+}
+class cursos{
+    +String matematicas
+    +String contabilidad
+    +String logicaMatematica
+    +String cienciasSociales
+    +String laboratorio
+    +otrosCursos()
+}
+class carreras{
+    +String bachillerenComputacion
+    +String peritoContador
+    +String secretariaOficinista
+    #mantenerOrden
+}
+class notas{
+    #String primerTrimestre
+    #String segundoTrimestre
+    #String tercerTrimestre
+    #notaFinal()
+}
+class bliblioteca{
+    #String documentales
+    #String libros()
+
+}
+class laboratorio{
+    #String clasesdeIngles
+    #String computacion
+    +horariosAdicionales()
+}
+
+establecimientoEducativo --->"1" direccionAdministrativo
+establecimientoEducativo --->"*" docentes
+establecimientoEducativo --->"1" bliblioteca
+establecimientoEducativo --->"*" empleados
+establecimientoEducativo --->"*" alumnos
+establecimientoEducativo --->"*" seccion
+establecimientoEducativo --->"*" cursos
+establecimientoEducativo --->"3" carreras
+establecimientoEducativo --->"1" laboratorio
+direccionAdministrativo .... "*" registrosAlumnos
+docentes...>"*"notas
+bliblioteca "1"..."*" alumnos
+bliblioteca "1"..."*" docentes
+direccionAdministrativo "1"....>"*" empleados
+alumnos "*"....>"1" laboratorio
+alumnos "*"...."1" carreras
+alumnos "*" ...."3" seccion
+alumnos "*"...."*" cursos
+cursos "2" ----"1" laboratorio
+@enduml
